@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Topic Classifier</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            max-width: 720px;
+            margin: 60px auto;
+            padding: 0 20px;
+            background: linear-gradient(180deg, #eaf7fb 0%, #f4f6f8 220px);
+            color: #22303a;
+        }
+
+        h1 {
+            color: #1c5d70;
+            font-size: 28px;
+            margin-bottom: 4px;
+        }
+
+        .subtitle {
+            color: #4a6b76;
+            margin-top: 0;
+            margin-bottom: 28px;
+            font-size: 15px;
+        }
+
+        textarea {
+            width: 100%;
+            height: 150px;
+            padding: 14px;
+            font-size: 16px;
+            font-family: inherit;
+            border: 2px solid #a8dde9;
+            border-radius: 10px;
+            resize: vertical;
+            outline: none;
+            transition: border-color 0.15s ease;
+        }
+
+        textarea:focus {
+            border-color: #62C4DA;
+            box-shadow: 0 0 0 3px rgba(98, 196, 218, 0.25);
+        }
+
+        button {
+            margin-top: 16px;
+            padding: 11px 22px;
+            font-size: 16px;
+            font-weight: 600;
+            color: #ffffff;
+            background-color: #62C4DA;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.15s ease, transform 0.05s ease;
+        }
+
+        button:hover {
+            background-color: #4aa9c0;
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        .result {
+            margin-top: 28px;
+            padding: 20px;
+            background: #ffffff;
+            border: 1px solid #cdeaf1;
+            border-left: 5px solid #62C4DA;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(98, 196, 218, 0.12);
+        }
+
+        .result h3 {
+            margin-top: 0;
+            color: #1c5d70;
+            font-size: 16px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .result p {
+            font-size: 18px;
+            margin: 8px 0 0;
+        }
+        .result strong {
+            color: #22303a;
+        }
+
+        .topic-tag {
+            display: inline-block;
+            padding: 4px 12px;
+            background: #eaf7fb;
+            color: #1c5d70;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <h1>Topic Classifier</h1>
+    <p class="subtitle">Enter a news headline or a short text:</p>
+
+    <textarea id="textInput">The football team won the championship after a close final match.</textarea>
+
+    <br>
+
+    <button onclick="predictTopic()">Predict Topic</button>
+
+    <div id="result" class="result" style="display: none;"></div>
+
+    <script>
+        async function predictTopic() {
+            const text = document.getElementById("textInput").value;
+
+            const response = await fetch("/predict", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({ text: text })
+            });
+
+            const data = await response.json();
+
+            document.getElementById("result").style.display = "block";
+            document.getElementById("result").innerHTML =
+                "<h3>Prediction Result</h3>" +
+                "<p><strong>Topic:</strong> <span class='topic-tag'>" + data.predicted_topic + "</span></p>";
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+__pychache__/
+*.pyc
+.venv/
+venv/
+.idea/
+.ipynb_checkpoints/
+
+data/raw/*.csv
+data/processed/*.csv
+models/*.joblib
+reports/*.png
+reports/*.csv
+reports/*.json
